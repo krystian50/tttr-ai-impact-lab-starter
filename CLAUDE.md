@@ -42,6 +42,7 @@ The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use th
 - **No code before the design doc is approved** by the team and a mentor.
 - In the plan phase, stop after brainstorming has written the design doc. Writing the implementation plan belongs to the build phase.
 - One change per prompt where possible. Commit after each working change, with a clear message.
+- **Commits:** commit on the current branch; don't create new branches (Superpowers' own separate workspace is the only exception). No "Co-Authored-By", "Generated with" or other Claude or Anthropic credit lines in commit messages or pull requests. The kit's settings switch these off; don't add them by hand.
 - **Runs on a laptop only.** No hosting, no deployment, no cloud setup.
 
 ## Stack
