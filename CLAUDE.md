@@ -14,7 +14,7 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 | File | What it is | Who writes it |
 |---|---|---|
 | `docs/` problem statement, service blueprint (.html, MVP framed), data brief, readiness report | The team's inputs | Copied in by the team, design phase |
-| `docs/DESIGN.md` | Visual design: colours, type, components. Every screen you build follows it | `/site-to-design-md`, design phase |
+| `DESIGN.md` (top of the repo) | Visual design: colours, type, components. Every screen you build follows it | `/site-to-design-md`, design phase |
 | `docs/plan.md` | **What** the prototype does: rows, MVP, who checks what. The document the nonprofit reads | `/plan-generator` and `/plan-readiness`, plan phase |
 | Superpowers design doc | **How** it works: screens, data, AI calls, tests. The prototype architecture | Superpowers brainstorming, plan phase, approved by the team and a mentor |
 | Superpowers implementation plan | **Today's** tasks | Superpowers writing-plans, build phase |
@@ -23,6 +23,18 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 `docs/plan.md` is not the service blueprint. It is made from the blueprint and the other inputs.
 
 When the build changes what the prototype does (a row added or dropped, a different person checks, a new data source), remind the team to run `/plan-sync` so `docs/plan.md` stays true. Cosmetic changes need no plan change.
+
+## Using the TTTR skills in this repo
+
+The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use them as written, with these translations for a repo:
+
+- **"The project"** means this repo, and the team's documents live in `docs/`. Where a skill says `project_info`, `project_search`, `project_read` or `project_write`, list, search, read or write files in `docs/` instead (for example `docs/plan.md`, `docs/prototype-summary.md`). Commit after writing.
+- **The service blueprint** is the HTML file from service-blueprint-2 in `docs/`, with the MVP framed. Where `plan-generator` or `plan-readiness` asks for `mvp_service_blueprint.csv`, use that HTML blueprint and its MVP frame instead, and say so in one line. Don't stop because the CSV is missing.
+- **"The prototype", "the published prototype" or "the artifact"** means the code in this repo, run locally. Read the code and tests to judge what is real and what is mocked; never look for a claude.ai artifact.
+- **"In the prototype" (plan column three)** describes what the code does: real (a model call, stored data, retrieval, a connector), or mocked with the flow intact and labelled on screen.
+- **"Build notes"** means `NOTES.md`.
+- **`prototype-generate`** is not used in this track. Building and changing the prototype is Superpowers' flow (below).
+- **Where a skill says to show a card or ask questions first**, do that, in plain language.
 
 ## How the work runs
 

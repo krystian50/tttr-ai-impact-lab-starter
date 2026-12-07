@@ -22,6 +22,9 @@ else bad "git doesn't know who you are" 'git config --global user.name "Your Nam
 if command -v claude >/dev/null 2>&1; then ok "Claude Code is installed"
 else bad "Claude Code is not installed" "Follow https://docs.claude.com/en/docs/claude-code/setup, then run: claude  and  /login"; fi
 
+if command -v node >/dev/null 2>&1 && command -v npx >/dev/null 2>&1; then ok "Node.js is installed (/site-to-design-md needs it)"
+else bad "Node.js is not installed (/site-to-design-md needs it)" "Install the LTS version from https://nodejs.org/"; fi
+
 if command -v python3 >/dev/null 2>&1; then ok "python3 is installed (the safety hook needs it)"
 else bad "python3 is not installed (the safety hook needs it)" "Install it from https://www.python.org/downloads/"; fi
 
@@ -62,7 +65,7 @@ echo "Your files in docs/"
 n=$(find docs -maxdepth 1 -type f ! -name README.md 2>/dev/null | wc -l | tr -d ' ')
 if [ "$n" -ge 4 ]; then ok "$n files in docs/"
 else note "$n files in docs/ so far" "Design phase: copy in your problem statement, service blueprint (.html), data brief and readiness report"; fi
-[ -f docs/DESIGN.md ] && ok "docs/DESIGN.md is there" || note "no docs/DESIGN.md yet" "Design phase: run /site-to-design-md"
+[ -f DESIGN.md ] && ok "DESIGN.md is there" || note "no DESIGN.md yet" "Design phase: run /site-to-design-md (it saves DESIGN.md at the top of the repo)"
 [ -f docs/plan.md ] && ok "docs/plan.md is there" || note "no docs/plan.md yet" "Plan phase: run /plan-generator"
 
 echo

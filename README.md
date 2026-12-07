@@ -73,7 +73,7 @@ There is no stack chosen for you. Your team chooses it in the plan phase, with S
 
 | Phase | What you do | What it leaves in the repo |
 |---|---|---|
-| Design | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `docs/DESIGN.md`, your documents |
+| Design | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `DESIGN.md`, your documents in `docs/` |
 | Plan | Plan with `/plan-generator` and `/plan-readiness`. Then the prototype architecture with Superpowers' brainstorming | `docs/plan.md`, the design doc, your stack in `CLAUDE.md` |
 | Build | Build with Superpowers: writing-plans, then subagent-driven-development, tests first. Your own review. `/plan-sync` | Code and tests, review notes in `NOTES.md` |
 | Review | Act on the review, build the eval, `/prototype-summary`, make it yours | `eval/`, `docs/prototype-summary.md`, this README filled in |
