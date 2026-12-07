@@ -18,4 +18,6 @@ If your readiness verdict says synthetic data, `synthetic_data.csv` (with its da
 
 `plan.md` is not the blueprint. It is made from it, in the plan phase.
 
-Download the four input files from your Claude project and copy them in here once, in the design phase. Then run `/prototype-phase-readiness` to check nothing is missing.
+Download the four input files from your Claude project and copy them in here once, in the design phase.
+
+**Getting the blueprint out cleanly:** open the blueprint artifact in claude.ai and use its own download as HTML. Don't use the browser's "Save page as": that saves the claude.ai page around the blueprint, with the real blueprint hidden in a `_files` folder. The exact file names don't matter; Claude finds the documents by their content. Then run `/prototype-phase-readiness` to check nothing is missing.

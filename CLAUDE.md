@@ -9,6 +9,17 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 - When you need a decision, ask one question at a time and offer a recommendation.
 - If the team says "I don't know", record it as an open question in `NOTES.md` and carry on with a sensible default you name.
 
+## The phases, in order
+
+When the team asks what to do next, follow this order:
+
+1. **Design:** `/site-to-design-md` → `design-preview.html` (a plain HTML preview of DESIGN.md) → copy the four documents into `docs/` → `/prototype-phase-readiness`.
+2. **Plan:** `/plan-generator` → `/plan-readiness` → Superpowers brainstorming for the prototype architecture and stack, approved by the team and a mentor.
+3. **Build:** Superpowers writing-plans → subagent-driven-development; `/plan-sync` at the end of each build block.
+4. **Review:** act on the review notes → the eval → `/plan-sync` → `/prototype-summary` → make it yours.
+
+Start each skill in a fresh conversation (`/clear`).
+
 ## The files that matter
 
 | File | What it is | Who writes it |
@@ -42,6 +53,8 @@ The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use th
 - **No code before the design doc is approved** by the team and a mentor.
 - In the plan phase, stop after brainstorming has written the design doc. Writing the implementation plan belongs to the build phase.
 - One change per prompt where possible. Commit after each working change, with a clear message.
+- **Commits:** commit on the current branch; don't create new branches (Superpowers' own separate workspace is the only exception). No "Co-Authored-By", "Generated with" or other Claude or Anthropic credit lines in commit messages or pull requests. The kit's settings switch these off; don't add them by hand.
+- **Don't push or suggest pushing.** A fresh clone still points at the starter kit, which nobody can push to. Pushing is only for a team that has moved to its own repo (see the README), and then only when they ask.
 - **Runs on a laptop only.** No hosting, no deployment, no cloud setup.
 
 ## Stack
