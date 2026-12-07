@@ -1,14 +1,14 @@
 # TTTR AI Impact Lab — starter kit (code-heavy track)
 
-A common starting point for teams on the **code-heavy track** of the Tech To The Rescue AI Impact Lab, sessions 7 to 10.
+A common starting point for teams on the **code-heavy track** of the Tech To The Rescue AI Impact Lab, from the design phase through to the review phase of prototyping.
 
-Clone it, and from your first commit the work is yours. You can move it to your own repo at any time, during or after the sessions. **Nothing is ever sent back to this kit:** it holds no one's work.
+Clone it, and from your first commit the work is yours. You can move it to your own repo at any time, during or after the programme. **Nothing is ever sent back to this kit:** it holds no one's work.
 
 ---
 
 ## Your prototype
 
-> Fill this in during Session 10 ("Make it yours"). Until then, the rest of this page is about the kit.
+> Fill this in during the review phase ("Make it yours"). Until then, the rest of this page is about the kit.
 
 **What it does:** _one sentence_
 
@@ -26,7 +26,7 @@ Clone it, and from your first commit the work is yours. You can move it to your 
 
 ---
 
-## Set up once (before 8 December)
+## Set up once (before the design phase)
 
 1. **Install Claude Code and log in.** Run `claude`, then `/login` with your Claude account.
 2. **Install git and tell it who you are** (once per laptop):
@@ -56,21 +56,21 @@ On Windows, run these in Git Bash or WSL.
 | `.claude/skills/` | The TTTR skills (`/site-to-design-md`, `/prototype-phase-readiness`, `/plan-generator`, `/plan-readiness`, `/plan-sync`, `/prototype-summary`) |
 | `docs/` | Empty in the kit. Your own files go here (see `docs/README.md`) |
 | `seed/` | Synthetic data, if your readiness verdict needs it |
-| `eval/` | Test cases and results (Session 10) |
+| `eval/` | Test cases and results (review phase) |
 | `NOTES.md` | Your team's decisions, open questions and review notes |
 | `.env.example` | Copy to `.env` and add your API key. `.env` is never committed |
 | `check-setup` | Checks your laptop and the repo |
 
-There is no stack chosen for you. Your team chooses it in Session 8, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`.
+There is no stack chosen for you. Your team chooses it in the plan phase, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`.
 
-## The sessions
+## The phases
 
-| Session | What you do | What it leaves in the repo |
+| Phase | What you do | What it leaves in the repo |
 |---|---|---|
-| S7 · 8 Dec | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `docs/DESIGN.md`, your documents |
-| S8 · 10 Dec | Plan with `/plan-generator` and `/plan-readiness`. Then the prototype architecture with Superpowers' brainstorming | `docs/plan.md`, the design doc, your stack in `CLAUDE.md` |
-| S9 · 15 Dec | Build with Superpowers: writing-plans, then subagent-driven-development, tests first. Your own review. `/plan-sync` | Code and tests, review notes in `NOTES.md` |
-| S10 · 17 Dec | Act on the review, build the eval, `/prototype-summary`, make it yours | `eval/`, `docs/prototype-summary.md`, this README filled in |
+| Design | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `docs/DESIGN.md`, your documents |
+| Plan | Plan with `/plan-generator` and `/plan-readiness`. Then the prototype architecture with Superpowers' brainstorming | `docs/plan.md`, the design doc, your stack in `CLAUDE.md` |
+| Build | Build with Superpowers: writing-plans, then subagent-driven-development, tests first. Your own review. `/plan-sync` | Code and tests, review notes in `NOTES.md` |
+| Review | Act on the review, build the eval, `/prototype-summary`, make it yours | `eval/`, `docs/prototype-summary.md`, this README filled in |
 
 ## Two kinds of skills
 

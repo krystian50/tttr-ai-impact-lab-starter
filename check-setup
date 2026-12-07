@@ -56,9 +56,9 @@ echo
 echo "Your files in docs/"
 n=$(find docs -maxdepth 1 -type f ! -name README.md 2>/dev/null | wc -l | tr -d ' ')
 if [ "$n" -ge 4 ]; then ok "$n files in docs/"
-else note "$n files in docs/ so far" "Session 7: copy in your problem statement, service blueprint (.html), data brief and readiness report"; fi
-[ -f docs/DESIGN.md ] && ok "docs/DESIGN.md is there" || note "no docs/DESIGN.md yet" "Session 7: run /site-to-design-md"
-[ -f docs/plan.md ] && ok "docs/plan.md is there" || note "no docs/plan.md yet" "Session 8: run /plan-generator"
+else note "$n files in docs/ so far" "Design phase: copy in your problem statement, service blueprint (.html), data brief and readiness report"; fi
+[ -f docs/DESIGN.md ] && ok "docs/DESIGN.md is there" || note "no docs/DESIGN.md yet" "Design phase: run /site-to-design-md"
+[ -f docs/plan.md ] && ok "docs/plan.md is there" || note "no docs/plan.md yet" "Plan phase: run /plan-generator"
 
 echo
 if [ "$fail" -eq 0 ]; then

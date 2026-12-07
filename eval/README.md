@@ -1,6 +1,6 @@
 # eval/
 
-Session 10. How you measure whether a change made the prototype better.
+Review phase. How you measure whether a change made the prototype better.
 
 - `eval/cases/`: 20 to 30 golden cases. Each one is an input and the answer you expect. Include cases where the right answer is "I don't know", and cases in each language your users write in.
 - `eval/results/`: what each run produced: pass rate and cost per call, with the date.

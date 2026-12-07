@@ -2,12 +2,12 @@
 
 The TTTR skills live here, one folder each, so Claude Code can run them as slash commands:
 
-- `site-to-design-md/` · Session 7
-- `prototype-phase-readiness/` · Session 7
-- `plan-generator/` · Session 8
-- `plan-readiness/` · Session 8
-- `plan-sync/` · Sessions 9 and 10
-- `prototype-summary/` · Session 10
+- `site-to-design-md/` · Design phase
+- `prototype-phase-readiness/` · Design phase
+- `plan-generator/` · Plan phase
+- `plan-readiness/` · Plan phase
+- `plan-sync/` · Build and review phases
+- `prototype-summary/` · Review phase
 
 Superpowers is not here: it is a plugin, switched on in `.claude/settings.json`.
 

@@ -13,11 +13,11 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 
 | File | What it is | Who writes it |
 |---|---|---|
-| `docs/` problem statement, service blueprint (.html, MVP framed), data brief, readiness report | The team's inputs | Copied in by the team, Session 7 |
-| `docs/DESIGN.md` | Visual design: colours, type, components. Every screen you build follows it | `/site-to-design-md`, Session 7 |
-| `docs/plan.md` | **What** the prototype does: rows, MVP, who checks what. The document the nonprofit reads | `/plan-generator` and `/plan-readiness`, Session 8 |
-| Superpowers design doc | **How** it works: screens, data, AI calls, tests. The prototype architecture | Superpowers brainstorming, Session 8, approved by the team and a mentor |
-| Superpowers implementation plan | **Today's** tasks | Superpowers writing-plans, Session 9 |
+| `docs/` problem statement, service blueprint (.html, MVP framed), data brief, readiness report | The team's inputs | Copied in by the team, design phase |
+| `docs/DESIGN.md` | Visual design: colours, type, components. Every screen you build follows it | `/site-to-design-md`, design phase |
+| `docs/plan.md` | **What** the prototype does: rows, MVP, who checks what. The document the nonprofit reads | `/plan-generator` and `/plan-readiness`, plan phase |
+| Superpowers design doc | **How** it works: screens, data, AI calls, tests. The prototype architecture | Superpowers brainstorming, plan phase, approved by the team and a mentor |
+| Superpowers implementation plan | **Today's** tasks | Superpowers writing-plans, build phase |
 | `NOTES.md` | Decisions, open questions, review notes, next loop | The team |
 
 `docs/plan.md` is not the service blueprint. It is made from the blueprint and the other inputs.
@@ -28,13 +28,13 @@ When the build changes what the prototype does (a row added or dropped, a differ
 
 - **Superpowers is the discipline.** Follow its own flow: brainstorming → writing-plans → subagent-driven-development (tests first) → requesting-code-review → finishing-a-development-branch. Use systematic-debugging when something breaks and verification-before-completion before calling anything done.
 - **No code before the design doc is approved** by the team and a mentor.
-- In Session 8, stop after brainstorming has written the design doc. Writing the implementation plan is Session 9.
+- In the plan phase, stop after brainstorming has written the design doc. Writing the implementation plan belongs to the build phase.
 - One change per prompt where possible. Commit after each working change, with a clear message.
 - **Runs on a laptop only.** No hosting, no deployment, no cloud setup.
 
 ## Stack
 
-_Not chosen yet. The team chooses it in Session 8 during brainstorming, with a mentor. Record it here: language, framework, how to run it, and which AI model and API it calls._
+_Not chosen yet. The team chooses it in the plan phase, during brainstorming, with a mentor. Record it here: language, framework, how to run it, and which AI model and API it calls._
 
 ## Data and secrets
 
@@ -45,4 +45,4 @@ _Not chosen yet. The team chooses it in Session 8 during brainstorming, with a m
 
 ## Build items
 
-_Filled in during Session 10: what is mocked or partial, so the next build knows._
+_Filled in during the review phase: what is mocked or partial, so the next build knows._

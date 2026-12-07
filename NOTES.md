@@ -1,6 +1,6 @@
 # Team notes
 
-The team's memory between sessions. Keep it short; commit it often.
+The team's memory between work sessions. Keep it short; commit it often.
 
 ## Team
 
@@ -16,7 +16,7 @@ The team's memory between sessions. Keep it short; commit it often.
 
 - _question: who can answer it_
 
-## Review notes (Session 9)
+## Review notes (build phase)
 
 Someone on the team who didn't build it (or you, with fresh eyes) tries the main task, start to finish.
 
@@ -24,7 +24,7 @@ Someone on the team who didn't build it (or you, with fresh eyes) tries the main
 - **Where they got stuck:**
 - **One change:**
 
-## Findings, ranked (Session 10)
+## Findings, ranked (review phase)
 
 1.
 2.
