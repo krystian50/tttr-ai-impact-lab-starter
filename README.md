@@ -39,7 +39,13 @@ Clone it, and from your first commit the work is yours. You can move it to your 
    git clone https://github.com/nirmay/tttr-ai-impact-lab-starter my-prototype
    cd my-prototype
    ```
-4. **Check everything:**
+4. **Install Superpowers in Claude Code** (once per laptop). Start `claude` and run:
+   ```
+   /plugin marketplace add obra/superpowers-marketplace
+   /plugin install superpowers@superpowers-marketplace
+   ```
+   If it asks where to install, choose your user. Then `/exit` and start `claude` again.
+5. **Check everything:**
    ```bash
    ./check-setup
    ```
@@ -77,12 +83,7 @@ There is no stack chosen for you. Your team chooses it in the plan phase, with S
 - **TTTR skills run with a slash:** `/plan-generator`, `/plan-sync` and the others.
 - **Superpowers skills start by themselves** when the task fits. To be sure, name one in plain words: _"Use the brainstorming skill to design the MVP in docs/plan.md."_
 
-Check Superpowers is on by asking Claude Code: _"Do you have superpowers?"_ If not, run:
-
-```
-/plugin marketplace add obra/superpowers-marketplace
-/plugin install superpowers@superpowers-marketplace
-```
+Superpowers is installed in setup step 4. To check it's on, ask Claude Code: _"Do you have superpowers?"_ or run `/plugin`.
 
 ## Three safety rules
 
