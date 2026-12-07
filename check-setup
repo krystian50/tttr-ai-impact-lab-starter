@@ -31,8 +31,13 @@ echo "This repo"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then ok "this folder is a git repo"
 else bad "this folder is not a git repo" "Clone the kit with git clone, don't download it as a zip"; fi
 
+if command -v claude >/dev/null 2>&1; then
+  if claude plugin list 2>/dev/null | grep -qi 'superpowers'; then ok "Superpowers is installed in Claude Code"
+  else bad "Superpowers is not installed in Claude Code" "In Claude Code run: /plugin marketplace add obra/superpowers-marketplace  then  /plugin install superpowers@superpowers-marketplace  then restart Claude Code"; fi
+fi
+
 if [ -f .claude/settings.json ] && grep -q superpowers .claude/settings.json; then ok "Superpowers is switched on in .claude/settings.json"
-else bad "Superpowers is not switched on" "Restore .claude/settings.json from the kit"; fi
+else bad "Superpowers is not switched on in this repo" "Restore .claude/settings.json from the kit"; fi
 
 if [ -f .claude/hooks/guard.py ] && echo '{"tool_name":"Read","tool_input":{"file_path":"data/real/x.csv"}}' | python3 .claude/hooks/guard.py >/dev/null 2>&1; [ $? -eq 2 ]; then ok "the safety hook blocks data/real/"
 else bad "the safety hook isn't working" "Restore .claude/hooks/guard.py from the kit and check python3"; fi
@@ -62,7 +67,7 @@ else note "$n files in docs/ so far" "Design phase: copy in your problem stateme
 
 echo
 if [ "$fail" -eq 0 ]; then
-  echo "All set ($pass OK, $warn for later). In Claude Code, ask: \"Do you have superpowers?\" to confirm the plugin loaded."
+  echo "All set ($pass OK, $warn for later). To double-check, ask Claude Code: \"Do you have superpowers?\""
 else
   echo "$fail to fix, $pass OK, $warn for later. Fix the FIX lines and run ./check-setup again."
 fi
