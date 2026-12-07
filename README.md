@@ -73,10 +73,18 @@ There is no stack chosen for you. Your team chooses it in the plan phase, with S
 
 | Phase | What you do | What it leaves in the repo |
 |---|---|---|
-| Design | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `DESIGN.md`, your documents in `docs/` |
+| Design | First the visual design: `/site-to-design-md`, then a preview page to see it (below). Then copy your four documents into `docs/` and check them with `/prototype-phase-readiness` | `DESIGN.md`, `design-preview.html`, your documents in `docs/` |
 | Plan | Plan with `/plan-generator` and `/plan-readiness`. Then the prototype architecture with Superpowers' brainstorming | `docs/plan.md`, the design doc, your stack in `CLAUDE.md` |
 | Build | Build with Superpowers: writing-plans, then subagent-driven-development, tests first. Your own review. `/plan-sync` | Code and tests, review notes in `NOTES.md` |
 | Review | Act on the review, build the eval, `/prototype-summary`, make it yours | `eval/`, `docs/prototype-summary.md`, this README filled in |
+
+### See your design (design phase)
+
+DESIGN.md is text. To see it, ask Claude Code:
+
+> Make design-preview.html: one plain HTML page using DESIGN.md's tokens to show the header, buttons, a card, a form field and body text. No framework.
+
+Then open `design-preview.html` in your browser. It's a throwaway preview, built without any stack, so it doesn't decide anything for the plan phase. If fonts look different from the website, that font isn't on your laptop; DESIGN.md names a fallback.
 
 ## Two kinds of skills
 

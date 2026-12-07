@@ -55,8 +55,8 @@ else bad "TTTR skills missing:$missing" "Pull the latest kit, or ask a mentor"; 
 if [ -f .env ]; then
   if git ls-files --error-unmatch .env >/dev/null 2>&1; then bad ".env is committed: your key is in git history" "Tell a mentor now so the key can be replaced"
   elif grep -qE '^ANTHROPIC_API_KEY=.+' .env; then ok ".env exists with a key, and git ignores it"
-  else note ".env has no key yet" "Add your key to .env in a text editor (not in the chat). Only needed when the AI step goes live"; fi
-else note "no .env yet" "cp .env.example .env  then add your key in a text editor. Only needed when the AI step goes live"; fi
+  else note ".env has no key yet (not needed until the build phase)" "Add your key to .env in a text editor (not in the chat)"; fi
+else note "no .env yet (not needed until the build phase)" "cp .env.example .env  then add your key in a text editor"; fi
 
 if git ls-files | grep -q '^data/real/'; then bad "files from data/real/ are committed" "Tell a mentor now"; fi
 
