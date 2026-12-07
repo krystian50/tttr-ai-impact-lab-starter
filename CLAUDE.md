@@ -46,7 +46,19 @@ The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use th
 
 ## Stack
 
-_Not chosen yet. The team chooses it in the plan phase, during brainstorming, with a mentor. Record it here: language, framework, how to run it, and which AI model and API it calls._
+The team chooses the stack in the plan phase, during brainstorming, and a mentor approves it. **There is no default: don't recommend one unless the team asks.** Help them choose:
+
+- Ask what languages and tools the team, and whoever will maintain it afterwards, already know. That matters most.
+- Lay out two or three options that fit what they told you, each with its trade-offs in plain language: how much there is to learn, how many things there are to start, and how polished the screens will be in two build sessions.
+- Whatever they choose must:
+  - run on a laptop, started from the README in three commands or fewer
+  - be something a person on the team, or a mentor, can support
+  - follow `DESIGN.md` for every screen, using its tokens in whatever form the stack takes (CSS variables, a theme file, Tailwind)
+  - keep the API key in `.env` and the data rules below
+
+Once chosen, record it here: language and framework for the screens and for the backend, how to run it, and which AI model and API it calls.
+
+_Chosen stack: not chosen yet._
 
 ## Data and secrets
 
