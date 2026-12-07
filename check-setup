@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Checks your laptop and this repo for the AI Impact Lab code-heavy track.
+# Run from the repo folder:  ./check-setup
+# It changes nothing. Each problem comes with the fix.
+
+cd "$(dirname "$0")" || exit 1
+
+pass=0; fail=0; warn=0
+ok()   { printf '  \033[32mOK\033[0m    %s\n' "$1"; pass=$((pass+1)); }
+bad()  { printf '  \033[31mFIX\033[0m   %s\n        → %s\n' "$1" "$2"; fail=$((fail+1)); }
+note() { printf '  \033[33mLATER\033[0m %s\n        → %s\n' "$1" "$2"; warn=$((warn+1)); }
+
+echo
+echo "Your laptop"
+
+if command -v git >/dev/null 2>&1; then ok "git is installed ($(git --version | awk '{print $3}'))"
+else bad "git is not installed" "Install it from https://git-scm.com/downloads, then run this again"; fi
+
+if [ -n "$(git config user.name)" ] && [ -n "$(git config user.email)" ]; then ok "git knows who you are ($(git config user.name))"
+else bad "git doesn't know who you are" 'git config --global user.name "Your Name"  and  git config --global user.email "you@example.org"'; fi
+
+if command -v claude >/dev/null 2>&1; then ok "Claude Code is installed"
+else bad "Claude Code is not installed" "Follow https://docs.claude.com/en/docs/claude-code/setup, then run: claude  and  /login"; fi
+
+if command -v python3 >/dev/null 2>&1; then ok "python3 is installed (the safety hook needs it)"
+else bad "python3 is not installed (the safety hook needs it)" "Install it from https://www.python.org/downloads/"; fi
+
+echo
+echo "This repo"
+
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then ok "this folder is a git repo"
+else bad "this folder is not a git repo" "Clone the kit with git clone, don't download it as a zip"; fi
+
+if [ -f .claude/settings.json ] && grep -q superpowers .claude/settings.json; then ok "Superpowers is switched on in .claude/settings.json"
+else bad "Superpowers is not switched on" "Restore .claude/settings.json from the kit"; fi
+
+if [ -f .claude/hooks/guard.py ] && echo '{"tool_name":"Read","tool_input":{"file_path":"data/real/x.csv"}}' | python3 .claude/hooks/guard.py >/dev/null 2>&1; [ $? -eq 2 ]; then ok "the safety hook blocks data/real/"
+else bad "the safety hook isn't working" "Restore .claude/hooks/guard.py from the kit and check python3"; fi
+
+missing=""
+for s in site-to-design-md prototype-phase-readiness plan-generator plan-readiness plan-sync prototype-summary; do
+  [ -f ".claude/skills/$s/SKILL.md" ] || missing="$missing $s"
+done
+if [ -z "$missing" ]; then ok "all six TTTR skills are in .claude/skills/"
+else bad "TTTR skills missing:$missing" "Pull the latest kit, or ask a mentor"; fi
+
+if [ -f .env ]; then
+  if git ls-files --error-unmatch .env >/dev/null 2>&1; then bad ".env is committed: your key is in git history" "Tell a mentor now so the key can be replaced"
+  elif grep -qE '^ANTHROPIC_API_KEY=.+' .env; then ok ".env exists with a key, and git ignores it"
+  else note ".env has no key yet" "Add your key to .env in a text editor (not in the chat). Only needed when the AI step goes live"; fi
+else note "no .env yet" "cp .env.example .env  then add your key in a text editor. Only needed when the AI step goes live"; fi
+
+if git ls-files | grep -q '^data/real/'; then bad "files from data/real/ are committed" "Tell a mentor now"; fi
+
+echo
+echo "Your files in docs/"
+n=$(find docs -maxdepth 1 -type f ! -name README.md 2>/dev/null | wc -l | tr -d ' ')
+if [ "$n" -ge 4 ]; then ok "$n files in docs/"
+else note "$n files in docs/ so far" "Session 7: copy in your problem statement, service blueprint (.html), data brief and readiness report"; fi
+[ -f docs/DESIGN.md ] && ok "docs/DESIGN.md is there" || note "no docs/DESIGN.md yet" "Session 7: run /site-to-design-md"
+[ -f docs/plan.md ] && ok "docs/plan.md is there" || note "no docs/plan.md yet" "Session 8: run /plan-generator"
+
+echo
+if [ "$fail" -eq 0 ]; then
+  echo "All set ($pass OK, $warn for later). In Claude Code, ask: \"Do you have superpowers?\" to confirm the plugin loaded."
+else
+  echo "$fail to fix, $pass OK, $warn for later. Fix the FIX lines and run ./check-setup again."
+fi
+echo
+[ "$fail" -eq 0 ]

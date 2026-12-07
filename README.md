@@ -1,2 +1,105 @@
-# tttr-ai-impact-lab-starter
-TTTR - AI Impact Lab Starter Kit
+# TTTR AI Impact Lab — starter kit (code-heavy track)
+
+A common starting point for teams on the **code-heavy track** of the Tech To The Rescue AI Impact Lab, sessions 7 to 10.
+
+Clone it, and from your first commit the work is yours. You can move it to your own repo at any time, during or after the sessions. **Nothing is ever sent back to this kit:** it holds no one's work.
+
+---
+
+## Your prototype
+
+> Fill this in during Session 10 ("Make it yours"). Until then, the rest of this page is about the kit.
+
+**What it does:** _one sentence_
+
+**Run it (three commands):**
+
+```bash
+# 1. install
+# 2. configure (copy .env.example to .env and add your key)
+# 3. run
+```
+
+**What works:** _built and tested rows from plan.md_
+
+**Who uses it / who checks it / who maintains it:** _name roles, not "the team". The answers are already in your problem statement, blueprint, RACI and prototype-summary.md._
+
+---
+
+## Set up once (before 8 December)
+
+1. **Install Claude Code and log in.** Run `claude`, then `/login` with your Claude account.
+2. **Install git and tell it who you are** (once per laptop):
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.org"
+   ```
+3. **Clone the kit:**
+   ```bash
+   git clone https://github.com/nirmay/tttr-ai-impact-lab-starter my-prototype
+   cd my-prototype
+   ```
+4. **Check everything:**
+   ```bash
+   ./check-setup
+   ```
+   It lists the fix for anything that fails.
+
+On Windows, run these in Git Bash or WSL.
+
+## What's in here
+
+| Path | What it holds |
+|---|---|
+| `CLAUDE.md` | Rules Claude Code reads every time: plain language, the plan layers, and your stack once you choose it |
+| `.claude/settings.json` | Safe permissions, Superpowers switched on, the safety hook |
+| `.claude/skills/` | The TTTR skills (`/site-to-design-md`, `/prototype-phase-readiness`, `/plan-generator`, `/plan-readiness`, `/plan-sync`, `/prototype-summary`) |
+| `docs/` | Empty in the kit. Your own files go here (see `docs/README.md`) |
+| `seed/` | Synthetic data, if your readiness verdict needs it |
+| `eval/` | Test cases and results (Session 10) |
+| `NOTES.md` | Your team's decisions, open questions and review notes |
+| `.env.example` | Copy to `.env` and add your API key. `.env` is never committed |
+| `check-setup` | Checks your laptop and the repo |
+
+There is no stack chosen for you. Your team chooses it in Session 8, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`.
+
+## The sessions
+
+| Session | What you do | What it leaves in the repo |
+|---|---|---|
+| S7 · 8 Dec | Visual design: `/site-to-design-md`. Copy your four documents into `docs/`. Check with `/prototype-phase-readiness` | `docs/DESIGN.md`, your documents |
+| S8 · 10 Dec | Plan with `/plan-generator` and `/plan-readiness`. Then the prototype architecture with Superpowers' brainstorming | `docs/plan.md`, the design doc, your stack in `CLAUDE.md` |
+| S9 · 15 Dec | Build with Superpowers: writing-plans, then subagent-driven-development, tests first. Your own review. `/plan-sync` | Code and tests, review notes in `NOTES.md` |
+| S10 · 17 Dec | Act on the review, build the eval, `/prototype-summary`, make it yours | `eval/`, `docs/prototype-summary.md`, this README filled in |
+
+## Two kinds of skills
+
+- **TTTR skills run with a slash:** `/plan-generator`, `/plan-sync` and the others.
+- **Superpowers skills start by themselves** when the task fits. To be sure, name one in plain words: _"Use the brainstorming skill to design the MVP in docs/plan.md."_
+
+Check Superpowers is on by asking Claude Code: _"Do you have superpowers?"_ If not, run:
+
+```
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
+```
+
+## Three safety rules
+
+1. **Your API key lives in `.env`.** Never in chat, never committed.
+2. **Keep the permissions as shipped.** Don't switch to skipping permission prompts.
+3. **No real personal data.** Synthetic or anonymised only, as your readiness verdict says. A hook blocks anything in `data/real/`.
+
+## Moving to your own repo (optional)
+
+Any time you like. Check that `.env` is not included.
+
+First, disconnect your copy from the kit: `git remote remove origin`. Then pick one:
+
+- **GitHub CLI:** `gh repo create --source . --private --push`
+- **GitHub Desktop:** File → Add local repository, then Publish.
+- **Any git host:** create an empty repo, then `git remote add origin <url>` and `git push -u origin HEAD`.
+
+## Licence
+
+MIT. See `LICENSE`.

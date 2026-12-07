@@ -1,0 +1,48 @@
+# Working in this repo
+
+This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact Lab (code-heavy track). The team works for a nonprofit. Most of them are not developers.
+
+## How to talk to the team
+
+- Plain language. No jargon without a one-line explanation.
+- Before you change files, say in a sentence or two what you will change and why.
+- When you need a decision, ask one question at a time and offer a recommendation.
+- If the team says "I don't know", record it as an open question in `NOTES.md` and carry on with a sensible default you name.
+
+## The files that matter
+
+| File | What it is | Who writes it |
+|---|---|---|
+| `docs/` problem statement, service blueprint (.html, MVP framed), data brief, readiness report | The team's inputs | Copied in by the team, Session 7 |
+| `docs/DESIGN.md` | Visual design: colours, type, components. Every screen you build follows it | `/site-to-design-md`, Session 7 |
+| `docs/plan.md` | **What** the prototype does: rows, MVP, who checks what. The document the nonprofit reads | `/plan-generator` and `/plan-readiness`, Session 8 |
+| Superpowers design doc | **How** it works: screens, data, AI calls, tests. The prototype architecture | Superpowers brainstorming, Session 8, approved by the team and a mentor |
+| Superpowers implementation plan | **Today's** tasks | Superpowers writing-plans, Session 9 |
+| `NOTES.md` | Decisions, open questions, review notes, next loop | The team |
+
+`docs/plan.md` is not the service blueprint. It is made from the blueprint and the other inputs.
+
+When the build changes what the prototype does (a row added or dropped, a different person checks, a new data source), remind the team to run `/plan-sync` so `docs/plan.md` stays true. Cosmetic changes need no plan change.
+
+## How the work runs
+
+- **Superpowers is the discipline.** Follow its own flow: brainstorming → writing-plans → subagent-driven-development (tests first) → requesting-code-review → finishing-a-development-branch. Use systematic-debugging when something breaks and verification-before-completion before calling anything done.
+- **No code before the design doc is approved** by the team and a mentor.
+- In Session 8, stop after brainstorming has written the design doc. Writing the implementation plan is Session 9.
+- One change per prompt where possible. Commit after each working change, with a clear message.
+- **Runs on a laptop only.** No hosting, no deployment, no cloud setup.
+
+## Stack
+
+_Not chosen yet. The team chooses it in Session 8 during brainstorming, with a mentor. Record it here: language, framework, how to run it, and which AI model and API it calls._
+
+## Data and secrets
+
+- Use only synthetic or anonymised data, as the team's readiness verdict says. Synthetic data lives in `seed/`.
+- Never read, copy or write anything in `data/real/`. A hook blocks it.
+- The API key lives in `.env`. Never print it, never put it in code, never commit it. Read it from the environment.
+- Every AI call: structured output you can check, a human check where the RACI says so, and a visible message when the AI fails or is unsure. If the AI step is mocked, the screen must say so.
+
+## Build items
+
+_Filled in during Session 10: what is mocked or partial, so the next build knows._
